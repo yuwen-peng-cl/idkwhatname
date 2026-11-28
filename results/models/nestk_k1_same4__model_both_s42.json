@@ -1,0 +1,75 @@
+{
+ "world": "worlds/nestk_k1_same4",
+ "model": "worlds/nestk_k1_same4/model_both_s42/final",
+ "bilingual": true,
+ "memory": {
+  "b_other": 1.0,
+  "a_seen": 1.0
+ },
+ "transfer": {
+  "lm_fc": 0.15625,
+  "lm_free": 0.15625,
+  "probe_b": {
+   "L1": 0.15625,
+   "L2": 0.1171875,
+   "L3": 0.125,
+   "L4": 0.1328125
+  },
+  "probe_ab": {
+   "L1": 0.125,
+   "L2": 0.125,
+   "L3": 0.125,
+   "L4": 0.1796875
+  }
+ },
+ "alignment": {
+  "static": {
+   "tested_exact": 0.578125,
+   "tested_group": 0.7578125,
+   "tested_lookalike": 0.578125,
+   "other_exact": 0.734375,
+   "other_group": 0.8203125,
+   "centroid": 0.9375
+  },
+  "L1": {
+   "tested_exact": 0.5703125,
+   "tested_group": 0.8359375,
+   "tested_lookalike": 0.5703125,
+   "other_exact": 0.734375,
+   "other_group": 0.8125,
+   "centroid": 0.90625
+  },
+  "L2": {
+   "tested_exact": 0.578125,
+   "tested_group": 0.8671875,
+   "tested_lookalike": 0.578125,
+   "other_exact": 0.6875,
+   "other_group": 0.78125,
+   "centroid": 0.84375
+  },
+  "L3": {
+   "tested_exact": 0.5625,
+   "tested_group": 0.859375,
+   "tested_lookalike": 0.5625,
+   "other_exact": 0.6484375,
+   "other_group": 0.8125,
+   "centroid": 0.90625
+  },
+  "L4": {
+   "tested_exact": 0.3984375,
+   "tested_group": 0.7734375,
+   "tested_lookalike": 0.3984375,
+   "other_exact": 0.640625,
+   "other_group": 0.7265625,
+   "centroid": 0.90625
+  }
+ },
+ "values": {
+  "color": "2/2",
+  "size": "2/2",
+  "tail": "2/2",
+  "legs": "3/3",
+  "hearts": "4/8",
+  "tags": "24/32"
+ }
+}
