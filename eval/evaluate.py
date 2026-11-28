@@ -71,9 +71,16 @@ class Model:
         return logits, hidden
 
 
+def templates_of(world, vocab):
+    """B may use a different word order (templates_b); A and older worlds use templates."""
+    if vocab is world['vocab_b'] and 'templates_b' in world:
+        return world['templates_b']
+    return world['templates']
+
+
 def masked_rows(world, vocab, entity, relation, mask_token):
     rows, positions = [], []
-    for tpl in world['templates'][relation]:
+    for tpl in templates_of(world, vocab)[relation]:
         words = tpl.format(x='<X>', v='<V>').split()
         toks = [mask_token if w == '<V>' else vocab[entity] if w == '<X>' else vocab[w] for w in words]
         rows.append(toks)
@@ -148,7 +155,7 @@ def contextual(m, world, vocab, entities):
     for h, r, t in world['facts_b']:
         if h not in keep and t not in keep:
             continue
-        words = world['templates'][r][0].format(x=h, v=t).split()
+        words = templates_of(world, vocab)[r][0].format(x=h, v=t).split()
         rows.append([vocab[w] for w in words])
         where.append([(x, words.index(x)) for x in (h, t) if x in keep])
     _, hidden = m.run(rows)

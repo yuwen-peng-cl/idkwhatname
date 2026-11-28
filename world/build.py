@@ -28,6 +28,9 @@ The world, step by step
        food + tag facts come in about the same amount.
     8. Two vocabularies: A words are 2 random CJK characters, B words are 3
        random Hiragana. No token is shared.
+    9. Word order (--b_same): by default B uses the same 8 templates as A. With
+       --b_same n, only n templates per relation keep A's word order in B, and
+       the other 8 - n are written backwards. The facts stay the same.
 
 Language A has every fact. Language B has every fact except the hearts of
 tested animals (these are saved as held_out).
@@ -228,6 +231,8 @@ def main():
     p.add_argument('--indiv_repeat', type=int, default=1, help='repeats of attribute, hearts and nest sentences')
     p.add_argument('--untested_hearts', default=None,
                    help='how many untested animals get each hearts value, e.g. 4,6,9,12,16,20,26,35')
+    p.add_argument('--b_same', type=int, default=8,
+                   help='how many of the 8 templates per relation keep the word order of A in B; the rest are reversed')
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--out_dir', required=True)
     args = p.parse_args()
@@ -356,13 +361,24 @@ def main():
             return food_count[h]
         return args.indiv_repeat
 
-    def to_lang(fs, vocab):
+    # Word order of B: for every relation, b_same templates keep the order of A and
+    # the others are written backwards. Which ones keep their order is fixed by the
+    # seed, so it is the same for every k.
+    order_rng = random.Random(args.seed + 200)
+    templates_b = {}
+    for r in sorted(templates):
+        keep = set(order_rng.sample(range(len(templates[r])), args.b_same))
+        templates_b[r] = [tpl if i in keep else ' '.join(reversed(tpl.split()))
+                          for i, tpl in enumerate(templates[r])]
+    templates_b = {r: templates_b[r] for r in templates}
+
+    def to_lang(fs, vocab, tpls):
         return [' '.join(vocab[w] for w in tpl.format(x=h, v=t).split())
-                for h, r, t in fs for _ in range(repeat(h, r)) for tpl in templates[r]]
+                for h, r, t in fs for _ in range(repeat(h, r)) for tpl in tpls[r]]
 
     out = Path(args.out_dir).expanduser()
     out.mkdir(parents=True, exist_ok=True)
-    sents_a, sents_b = to_lang(facts_a, vocab_a), to_lang(facts_b, vocab_b)
+    sents_a, sents_b = to_lang(facts_a, vocab_a, templates), to_lang(facts_b, vocab_b, templates_b)
     (out / 'corpus_a.txt').write_text('\n'.join(sents_a), encoding='utf-8')
     (out / 'corpus_b.txt').write_text('\n'.join(sents_b), encoding='utf-8')
     world = {
@@ -374,6 +390,8 @@ def main():
         'target': TARGET,
         'n_target_values': N_TARGET_VALUES,
         'templates': templates,
+        'b_same': args.b_same,
+        'templates_b': templates_b,
         'indiv_repeat': args.indiv_repeat,
         'tags': args.tags,
         'nests': args.nests,
