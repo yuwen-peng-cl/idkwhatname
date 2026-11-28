@@ -1,0 +1,18 @@
+{
+ "world": "worlds/nestk_k1",
+ "model": "worlds/nestk_k1/model_b_s42/final",
+ "bilingual": false,
+ "memory": {
+  "b_other": 1.0
+ },
+ "transfer": {
+  "lm_fc": 0.09375,
+  "lm_free": 0.09375,
+  "probe_b": {
+   "L1": 0.125,
+   "L2": 0.1328125,
+   "L3": 0.1328125,
+   "L4": 0.1328125
+  }
+ }
+}
